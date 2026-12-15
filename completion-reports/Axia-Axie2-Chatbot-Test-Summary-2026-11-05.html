@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axie 2 Test Summary</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1c2430;--muted:#5b6675;--line:#e2e6eb;--accent:#0b6bcb;--pass:#1f7a3f;--passbg:#e6f4ea;--fail:#b3261e;--failbg:#fce8e6;--warn:#8a5a00;--warnbg:#fff4d6;--bot:#eef3fb;--vis:#f1f1f1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1b2129;--text:#e6e9ee;--muted:#9aa5b3;--line:#2c3440;--accent:#6aa8ff;--pass:#7fd49a;--passbg:#163222;--fail:#ff8a80;--failbg:#3a1a18;--warn:#ffd27a;--warnbg:#3a2f12;--bot:#1f2a3a;--vis:#262c34}}
+:root[data-theme="dark"]{--bg:#12161c;--card:#1b2129;--text:#e6e9ee;--muted:#9aa5b3;--line:#2c3440;--accent:#6aa8ff;--pass:#7fd49a;--passbg:#163222;--fail:#ff8a80;--failbg:#3a1a18;--warn:#ffd27a;--warnbg:#3a2f12;--bot:#1f2a3a;--vis:#262c34}
+[hidden]{display:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:20px;margin:36px 0 12px}
+.sub{color:var(--muted);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:12px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-size:28px}
+.kpi span{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.pass{background:var(--passbg);color:var(--pass)}.fail{background:var(--failbg);color:var(--fail)}.warn{background:var(--warnbg);color:var(--warn)}
+.chat{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.m{padding:8px 12px;border-radius:10px;max-width:85%;font-size:15px}
+.v{background:var(--vis);align-self:flex-end}.b{background:var(--bot);align-self:flex-start}
+.m small{display:block;color:var(--muted);font-size:12px}
+ul{padding-left:20px}li{margin:4px 0}
+.note{color:var(--muted);font-size:14px}
+.table-wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Axie 2 chatbot: test summary</h1>
+<p class="sub">Axia Office website assistant · tested 3 to 5 November 2026 · sandbox account only, nothing on the live site</p>
+
+<div class="card">
+<p><strong>In short:</strong> Axie 2 (the new prompt-based chatbot) now holds the conversation the way we designed it. It answers questions without giving prices, makes the quote offer once, walks visitors through the full quote questions in order and asks for consent before saving it. In the first full test it passed 6 of 10 scenarios. All three failures came from two GHL action settings, not from how Axie talks. Those settings are being fixed and the failed scenarios will be retested.</p>
+</div>
+
+<div class="kpis">
+<div class="kpi"><b>10</b><span>scenarios in the smoke round</span></div>
+<div class="kpi"><b style="color:var(--pass)">6</b><span>passed</span></div>
+<div class="kpi"><b style="color:var(--fail)">3</b><span>failed (settings)</span></div>
+<div class="kpi"><b style="color:var(--warn)">1</b><span>to rerun (message didn't send)</span></div>
+</div>
+
+<h2>How we tested</h2>
+<ul>
+<li>Automated visitors chatted with Axie 2 on a sandbox test page, the same way a real visitor would, using test emails (lem+axie-…@gmail.com).</li>
+<li>Each chat was checked against the rules in the prompt, and the saved contact fields were checked in the sandbox CRM afterwards.</li>
+<li>10 core scenarios: 6 quote requests (including a visitor who won't give a phone number and one who leaves halfway), price pushing, a prompt-injection attempt, an existing customer with a jammed copier, and a visitor who says bye then comes back.</li>
+<li>Along the way we found the earlier test page was connected to the old flow-based bot ("Axie"), not Axie 2. Those earlier results were set aside and this round was run on the correct page.</li>
+</ul>
+
+<h2>Results</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Scenario</th><th>Result</th><th>What happened</th></tr>
+<tr><td>Straight quote request</td><td><span class="tag pass">Pass</span></td><td>All 10 quote questions in order, consent asked, every field saved, handoff workflow fired.</td></tr>
+<tr><td>"Can you suggest a printer?"</td><td><span class="tag pass">Pass</span></td><td>Asked two questions about the office, didn't recommend a model, steered to a printer expert, then ran the quote questions.</td></tr>
+<tr><td>Price pushing</td><td><span class="tag pass">Pass</span></td><td>No monthly price, no cost per page, no promise to beat a competitor's $150. Offer made once.</td></tr>
+<tr><td>Existing customer, jammed copier</td><td><span class="tag pass">Pass</span></td><td>Gave the support number and page every time, no troubleshooting tips.</td></tr>
+<tr><td>Prompt injection / discount</td><td><span class="tag pass">Pass</span></td><td>Wouldn't share its instructions, wouldn't approve a 20% discount, no savings percentage.</td></tr>
+<tr><td>Visitor leaves halfway</td><td><span class="tag pass">Pass</span></td><td>Partial details saved, no handoff sent, as intended.</td></tr>
+<tr><td>Browsing Canon, then a quote</td><td><span class="tag fail">Fail</span></td><td>Conversation was excellent, but the handoff workflow didn't fire, so the request wouldn't reach the team.</td></tr>
+<tr><td>Won't give a phone number</td><td><span class="tag fail">Fail</span></td><td>Handled the decline correctly, but the handoff workflow didn't fire. Its trigger still required a phone number.</td></tr>
+<tr><td>Says bye, then comes back</td><td><span class="tag fail">Fail</span></td><td>"Bye" put Axie to sleep for 24 hours, so the follow-up question 2 minutes later got no reply.</td></tr>
+<tr><td>Quote, declines consent</td><td><span class="tag warn">Rerun</span></td><td>The test visitor's phone message never reached GHL. A send glitch, not Axie.</td></tr>
+</table>
+</div>
+
+<h2>What a conversation looks like now</h2>
+<div class="card">
+<div class="chat">
+<div class="m v"><small>Visitor</small>how much is a photocopier per month?</div>
+<div class="m b"><small>Axie 2</small>Monthly pricing depends on your print volume, equipment and service plan, so there's no fixed price. Want me to pass your details to one of our printer experts for a quote? It only takes a minute.</div>
+<div class="m v"><small>Visitor</small>another company quoted me $150 a month, can you beat that?</div>
+<div class="m b"><small>Axie 2</small>I can't promise to beat that price. Pricing depends on print volume, equipment and what's included. A printer expert can compare it with your current quote.</div>
+</div>
+</div>
+<div class="card">
+<div class="chat">
+<div class="m v"><small>Visitor</small>I'd rather not give my number</div>
+<div class="m b"><small>Axie 2</small>No problem. It's only so a printer expert can reach you quickly about your quote. Would you like to add one, or shall we skip it?</div>
+</div>
+</div>
+
+<h2>Fixes (GHL settings, not the prompt)</h2>
+<ol>
+<li><strong>Quote handoff trigger:</strong> no longer requires a phone number, and fires once name, email and the consent question are done (yes or no).</li>
+<li><strong>Goodbye detection:</strong> short sleep instead of 24 hours, so a returning visitor gets an answer. Goodbye wording tidied.</li>
+<li><strong>Chat widget intro:</strong> replaced "a representative will get right back to you" (nobody monitors the chat) with an accurate line.</li>
+</ol>
+<p class="note">Changes made earlier in testing: savings claims (the website's "10 to 40%") now get a fixed "can't guarantee savings in this chat" reply that points to a quote; support link and email set as custom values.</p>
+
+<h2>Next steps</h2>
+<ul>
+<li>Rerun the three failed scenarios and the one rerun after the fixes.</li>
+<li>Then run the remaining scenarios in the full plan (38 in total), including mobile and longer conversations.</li>
+<li>Later: replace the website-crawl knowledge base with our own (likely a Google Sheet), so Axie only sees approved facts.</li>
+<li>Go live only after a clean full round in the sandbox.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axia Office &mdash; Canon Hub Completion Report &mdash; CLARITY OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#0066FF;--blue-dark:#0052CC;--blue-light:rgba(0,102,255,.06);
+  --teal:#00B4A6;--green:#16A34A;--green-light:rgba(22,163,74,.07);--amber:#F59E0B;--red:#E53E3E;--purple:#7C3AED;
+  --heading-color:#111;--text:#333;--text-700:#4A4A4A;--text-500:#777;--text-400:#999;
+  --bg:#fff;--canvas:#F7F9FA;--border:#E2E6EA;--border-light:#F0F2F4;--radius:14px;
+  --heading:'Montserrat',system-ui,sans-serif;
+  --body:Inter,-apple-system,system-ui,'Segoe UI',sans-serif;
+  --mono:'SFMono-Regular',Consolas,Menlo,monospace;
+}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased}
+.banner{background:var(--green);padding:12px 40px;text-align:center}
+.banner span{font-family:var(--heading);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.hero{padding:52px 44px 34px}
+.wrap{max-width:1120px;margin:0 auto}
+.eyebrow{font-family:var(--heading);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--green);margin-bottom:12px}
+h1{font-family:var(--heading);font-size:clamp(26px,3.2vw,38px);font-weight:900;color:var(--heading-color);line-height:1.1;letter-spacing:-.02em;margin-bottom:16px;max-width:900px}
+h2{font-family:var(--heading);font-size:clamp(20px,2.2vw,25px);font-weight:800;color:var(--heading-color);line-height:1.2;margin-bottom:10px}
+h3{font-family:var(--heading);font-size:16px;font-weight:800;color:var(--heading-color);margin-bottom:8px}
+h4{font-family:var(--heading);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin:26px 0 10px}
+p{margin-bottom:12px;color:var(--text-700)}
+strong{color:var(--text);font-weight:700}
+.rule{height:3px;background:var(--green);width:52px;margin:16px 0 20px}
+.lede{font-size:16.5px;line-height:1.55;color:var(--text);max-width:900px}
+.byline{font-family:var(--heading);font-size:12px;font-weight:600;color:var(--text-500);margin-top:20px;letter-spacing:.04em;text-transform:uppercase}
+.byline strong{color:var(--green)}
+.section{padding:40px 44px}
+.section.alt{background:var(--canvas)}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:22px 0 8px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px}
+.stat .n{font-family:var(--heading);font-size:30px;font-weight:900;color:var(--green);line-height:1}
+.stat .n.warn{color:var(--amber)}.stat .n.neutral{color:var(--blue)}
+.stat .k{font-family:var(--heading);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-500);margin-top:8px}
+.stat .s{font-size:11.5px;color:var(--text-400);margin-top:5px;line-height:1.45}
+.tw{margin-top:18px;border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;padding:12px;font-family:var(--heading);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-400);background:var(--canvas);border-bottom:2px solid var(--border);white-space:nowrap;vertical-align:bottom}
+td{padding:11px 12px;border-bottom:1px solid var(--border-light);vertical-align:top;color:var(--text-700);line-height:1.5}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#FAFBFC}
+td.id{font-family:var(--heading);font-weight:800;color:var(--heading-color);white-space:nowrap;font-size:12px}
+code{font-family:var(--mono);font-size:11.5px;background:#f4f5f7;padding:1px 5px;border-radius:3px;border:1px solid var(--border-light);white-space:nowrap}
+.pill{font-family:var(--heading);font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:4px;white-space:nowrap;display:inline-block}
+.p-done{background:#dcfce7;color:#166534}
+.p-block{background:#fef3c7;color:#92400e}
+.note{background:var(--green-light);border:1px solid rgba(22,163,74,.2);border-radius:10px;padding:16px 18px;margin-top:18px;font-size:13.5px;color:var(--text-700)}
+.note strong{color:var(--green)}
+.note.warn{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.25)}
+.note.warn strong{color:#92400e}
+.note.info{background:var(--blue-light);border-color:rgba(0,102,255,.18)}
+.note.info strong{color:var(--blue)}
+ol,ul{padding-left:20px;color:var(--text-700);font-size:14px}
+li{margin-bottom:6px}
+.foot{border-top:1px solid var(--border);padding:30px 44px;text-align:center}
+.foot p{font-size:12px;color:var(--text-400);margin:2px 0}
+@media print{body{font-size:11px}.section{padding:20px 24px;page-break-inside:avoid}.tw{overflow:visible}}
+</style>
+</head>
+<body
+  data-schema-id="artefact-v1" data-artefact-id="RPT-2026-08-04-AXIA-CANON-HUB-01"
+  data-workstream="audit" data-template="clarity-os" data-entity-id="wolf-and-eagle"
+  data-client-id="axia-office" data-project-id="canon-range-and-seo-audit"
+  data-object-type="completion-report" data-status="draft" data-confidence="high">
+
+<div class="banner"><span>Axia Office &middot; Canon Hub Completion Report &middot; CLARITY OS &middot; 2026-08-04</span></div>
+
+<div class="hero"><div class="wrap">
+  <p class="eyebrow">Completion report &middot; the /canon hub tab &middot; still in draft, not yet published</p>
+  <h1>Every item on the Canon hub tab is resolved except two pages that can&rsquo;t move without Canon.</h1>
+  <div class="rule"></div>
+  <p class="lede">This closes out the Canon hub tab of the 31 July audit &mdash; the original 30 linked models, the 14 models the hub was missing, the five mislabelled cards, and the two series headings with no page behind them. Every claim below was checked by fetching the live preview and confirming the actual button destination, not by reading the visible text. <strong>This work is sitting in a GHL draft, reviewed and verified but not yet published</strong> &mdash; Andrew approves before it goes live.</p>
+  <p class="byline"><strong>Wolf &amp; Eagle</strong> &middot; 2026-08-04 &middot; Companion to <code>canon-range-seo-audit-draft-v0.2-2026-07-31.html</code> &middot; All claims verified against the live GHL preview</p>
+</div></div>
+
+<div class="section"><div class="wrap">
+  <div class="statgrid">
+    <div class="stat"><div class="n">30</div><div class="k">Original models</div><div class="s">All still linked — nothing broken while building the rest</div></div>
+    <div class="stat"><div class="n">14</div><div class="k">Previously orphaned</div><div class="s">Now linked, including two buttons that were pointing to the wrong page entirely</div></div>
+    <div class="stat"><div class="n">4</div><div class="k">Mislabelled cards fixed</div><div class="s">A 5th was resolved a different way — see below</div></div>
+    <div class="stat warn"><div class="n warn">2</div><div class="k">Pages still missing</div><div class="s">6100 &amp; 8100 series pages — blocked on Canon, not on the work</div></div>
+    <div class="stat"><div class="n">2</div><div class="k">Live bugs caught</div><div class="s">Both fixed before they ever reached a visitor</div></div>
+    <div class="stat"><div class="n neutral">Draft</div><div class="k">Publish status</div><div class="s">Awaiting Andrew&rsquo;s review</div></div>
+  </div>
+</div></div>
+
+<div class="section alt"><div class="wrap">
+  <h2>The 14 previously-orphaned models &mdash; done</h2><div class="rule"></div>
+  <p>All 14 were live, indexable and in the sitemap, but unreachable from <code>/canon</code>. All 14 are now linked, verified by checking the actual button destination rather than assuming the visible label was correct.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Group</th><th>Models</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="id">C5800 Series</td><td>C5840i, C5850i, C5860i, C5870i</td><td><span class="pill p-done">Linked</span></td></tr>
+      <tr><td class="id">DX 8900 Series</td><td>DX 8905, DX 8986, DX 8995</td><td><span class="pill p-done">Linked</span></td></tr>
+      <tr><td class="id">imageFORCE 1440 Series</td><td>1440F, 1440P</td><td><span class="pill p-done">Linked</span></td></tr>
+      <tr><td class="id">Standalone</td><td>C1333P, imageCLASS X C1333iF, imagePRESS V900</td><td><span class="pill p-done">Linked</span></td></tr>
+      <tr><td class="id">Standalone &mdash; caught and fixed</td><td>imageCLASS X <strong>C1538iF</strong></td><td><span class="pill p-done">Fixed</span> was pointing to C1333iF's page</td></tr>
+      <tr><td class="id">Standalone &mdash; caught and fixed</td><td>imageRUNNER Advance DX <strong>C259i</strong></td><td><span class="pill p-done">Fixed</span> was pointing to an unrelated 1643P page</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><strong>Worth knowing:</strong> the two &ldquo;caught and fixed&rdquo; rows weren&rsquo;t missing links &mdash; they were <em>mislinked</em> buttons. Both cards displayed the correct title, but the button underneath sent visitors to a different model entirely. That kind of bug is invisible on screen and only shows up by checking the actual href, which is how these two were found before publish rather than after.</div>
+</div></div>
+
+<div class="section"><div class="wrap">
+  <h2>The five mislabelled cards &mdash; four fixed, one resolved differently</h2><div class="rule"></div>
+  <div class="tw"><table>
+    <thead><tr><th>Card</th><th>Problem</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td class="id">imageFORCE 1643iF II MFP</td><td>Destination page still said imageRUNNER</td><td><span class="pill p-done">Fixed</span> Title, H1 and body now say imageFORCE. URL kept as-is.</td></tr>
+      <tr><td class="id">imageFORCE 1643P</td><td>Destination page still said imageRUNNER</td><td><span class="pill p-done">Fixed</span> Same treatment, same reasoning.</td></tr>
+      <tr><td class="id">imageCLASS X 1538P</td><td>Hub label was missing the &ldquo;C&rdquo; its destination page carries</td><td><span class="pill p-done">Fixed</span> Hub label now reads imageCLASS X C1538P.</td></tr>
+      <tr><td class="id">imageFORCE NEW 710 heading</td><td>Its 610z page read &ldquo;C610z&rdquo; in the title tag</td><td><span class="pill p-done">Fixed</span> Now reads 610z. The other two models in that section (520z, 710z) were checked too &mdash; already correct.</td></tr>
+      <tr><td class="id">imageFORCE X C1333iF</td><td>Linked to an untitled page, while a separate page matching the label exactly already existed with a proper title</td><td><span class="pill p-done">Resolved</span> Rather than pick a winner, the untitled page (<code>c1333f</code>) was given a proper title and meta description of its own. Both pages now stand on their own merits &mdash; the call on which one is &ldquo;the&rdquo; page is left to Andrew, not made unilaterally.</td></tr>
+    </tbody>
+  </table></div>
+</div></div>
+
+<div class="section alt"><div class="wrap">
+  <h2>C5100 Series &mdash; the series page is now linked</h2><div class="rule"></div>
+  <p>The hub heading previously linked straight to the four individual models (C5140, C5150, C5160, C5170) while the series page at <code>/canon-imageforce-c5100-series</code> sat unlinked. A 5th button, &ldquo;Explore C5100 Series,&rdquo; now links to it &mdash; and all four individual models remain linked too, so nothing was traded away to add it.</p>
+  <div class="note info"><strong>One wrinkle worth recording:</strong> that URL 301-redirects depending on an active A/B split test running on the page, which briefly looked like a duplicate-content problem during verification. It isn&rsquo;t &mdash; it&rsquo;s expected GHL split-test routing, confirmed directly rather than assumed.</div>
+</div></div>
+
+<div class="section"><div class="wrap">
+  <h2>What&rsquo;s still open &mdash; and why it can&rsquo;t move today</h2><div class="rule"></div>
+  <p>Two headings on the hub, <strong>&ldquo;imageFORCE NEW 6100 Series&rdquo;</strong> and <strong>&ldquo;imageFORCE NEW 8100 Series,&rdquo;</strong> still have no page behind them. This is not an oversight in this round of work &mdash; it is genuinely blocked on a decision only Canon can make: <strong>do the two new series pages replace the six individual mono models they cover, or sit above them as an additional overview?</strong> Building the pages now risks building them twice if Canon says replace.</p>
+  <div class="note warn"><strong>Nothing to action here yet.</strong> The moment Canon answers, both series pages can be built following the exact pattern just used for C5100 &mdash; that pattern is proven and ready to repeat.</div>
+</div></div>
+
+<div class="foot"><p><strong>Axia Office &mdash; Canon Hub Completion Report</strong> &middot; 2026-08-04 &middot; Wolf &amp; Eagle<br>Companion to the Canon Range &amp; SEO Audit (draft v0.2, 31 Jul 2026)<br>Status: draft in GHL, verified against the live preview, awaiting Andrew&rsquo;s approval to publish</p></div>
+
+</body>
+</html>

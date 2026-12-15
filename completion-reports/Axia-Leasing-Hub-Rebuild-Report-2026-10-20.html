@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leasing Hub Rebuild Report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single readable column, page-level summary first, then the module-by-module audit table, then decisions and publish steps. Matches the earlier Axia completion reports. */
+:root{
+  --ink:#182225;
+  --ink-soft:#4c5a5e;
+  --ground:#f6f4ef;
+  --surface:#ffffff;
+  --line:#e3ded3;
+  --teal:#0f7d78;
+  --teal-soft:#e4f3f1;
+  --amber:#a8681a;
+  --amber-soft:#faf1e2;
+  --slate:#5b6b7a;
+  --slate-soft:#eceff2;
+  --display:"Manrope", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#eef1f0; --ink-soft:#a9b6b7; --ground:#12181a; --surface:#1a2224; --line:#2b3638;
+    --teal:#4fc9c0; --teal-soft:#1c3130; --amber:#d9a35c; --amber-soft:#2c2416;
+    --slate:#a7b4c0; --slate-soft:#232c33; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#eef1f0; --ink-soft:#a9b6b7; --ground:#12181a; --surface:#1a2224; --line:#2b3638;
+  --teal:#4fc9c0; --teal-soft:#1c3130; --amber:#d9a35c; --amber-soft:#2c2416;
+  --slate:#a7b4c0; --slate-soft:#232c33; color-scheme:dark;
+}
+*{box-sizing:border-box;}
+body{
+  background:var(--ground); color:var(--ink);
+  font-family:var(--body); font-size:15px; line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap{max-width:860px; margin:0 auto; padding-block:48px 72px; display:flex; flex-direction:column; gap:40px;}
+header{display:flex; flex-direction:column; gap:12px;}
+.eyebrow{font-family:var(--display); font-weight:700; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--teal);}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(1.7rem, 4vw, 2.3rem); line-height:1.15; margin:0; text-wrap:balance;}
+h2{font-family:var(--display); font-weight:800; font-size:1.3rem; margin:0; text-wrap:balance;}
+h3{font-family:var(--display); font-weight:700; font-size:1rem; margin:0;}
+p{margin:0; max-width:68ch;}
+.lead{font-size:1.05rem; color:var(--ink-soft);}
+.meta{display:flex; flex-wrap:wrap; gap:8px 20px; font-size:.85rem; color:var(--ink-soft);}
+.meta b{color:var(--ink); font-weight:600;}
+code, .mono{font-family:var(--mono); font-size:.85em;}
+a{color:var(--teal); text-underline-offset:2px;}
+a:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+section{display:flex; flex-direction:column; gap:16px;}
+
+.tally{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px;}
+.tile{background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:14px 16px; display:flex; flex-direction:column; gap:2px;}
+.tile .n{font-family:var(--display); font-weight:800; font-size:1.8rem; font-variant-numeric:tabular-nums;}
+.tile .l{font-size:.82rem; color:var(--ink-soft);}
+
+.pill{display:inline-block; font-family:var(--display); font-weight:700; font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:999px; white-space:nowrap;}
+.done{background:var(--teal-soft); color:var(--teal);}
+.ask{background:var(--amber-soft); color:var(--amber);}
+.held{background:var(--slate-soft); color:var(--slate);}
+
+.tablewrap{overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:6px;}
+table{border-collapse:collapse; width:100%; min-width:640px; font-size:.88rem;}
+th, td{text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line);}
+th{font-family:var(--display); font-weight:700; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); background:var(--ground);}
+tr:last-child td{border-bottom:0;}
+td.pos{font-family:var(--mono); color:var(--ink-soft); white-space:nowrap; font-variant-numeric:tabular-nums;}
+td.mod{font-weight:600; min-width:150px;}
+td.mod .mono{display:block; font-weight:400; color:var(--ink-soft);}
+
+ol.qs, ul.list{margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:10px;}
+ol.qs li, ul.list li{padding-left:4px;}
+.note{background:var(--amber-soft); border:1px solid var(--line); border-radius:6px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;}
+.note h3{color:var(--amber);}
+footer{font-size:.8rem; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:16px;}
+</style>
+<style>body{margin:0;}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Axia Office · Completion report</span>
+    <h1>Leasing hub rebuild against your v0.2 side-by-side</h1>
+    <p class="lead">Every module in <span class="mono">DRAFT-AXIA-HUB-CURRENT-VS-REBUILD-v0.2-2026-10-12</span> has been built in GoHighLevel and saved, not published. The SEO changes are prepared but not applied, because they go live the moment they are saved.</p>
+    <div class="meta">
+      <span><b>Page</b> <span class="mono">/photocopier-leasing-in-sydney</span></span>
+      <span><b>Date</b> 20 October 2026</span>
+      <span><b>State</b> Saved draft, live page unchanged</span>
+    </div>
+    <p><a href="https://sites.leadconnectorhq.com/preview/J20H58EQKsPzeyzmaSjj?notrack=true">Open the saved preview</a></p>
+  </header>
+
+  <section>
+    <h2>Where it stands</h2>
+    <div class="tally">
+      <div class="tile"><span class="n">22 / 22</span><span class="l">modules built in your order</span></div>
+      <div class="tile"><span class="n">6</span><span class="l">new modules inserted</span></div>
+      <div class="tile"><span class="n">6</span><span class="l">questions for you</span></div>
+      <div class="tile"><span class="n">1</span><span class="l">held for publish day (SEO)</span></div>
+    </div>
+    <p>How this was checked: I loaded the saved preview at desktop (1440px) and phone (390px) widths and matched every sentence in the "Proposed, as it would read" column against the rendered page. All of it is on the page word for word. Tags, sizes, section order, visibility and contrast were measured in the browser, not read from the builder. The page has one H1, no hidden content apart from the top trust bar on phones (hidden before this work too), and no sideways scrolling on mobile.</p>
+  </section>
+
+  <section>
+    <h2>Page level</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Element</th><th>Requested</th><th>Result</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="mod">H1</td><td>Printer and Photocopier Rental and Leasing in Sydney</td><td>In place. The only H1 on the page.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="mod">URL</td><td>Unchanged</td><td>Unchanged. No redirect added.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="mod">Hero animations</td><td>Remove entrance animations</td><td>Removed from the hero heading and intro. No animation classes left in the hero.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="mod">SEO title</td><td>Printer Rental &amp; Leasing Sydney | Photocopier Hire | Axia</td><td>Ready. Not applied, because page SEO settings go live on save.</td><td><span class="pill held">Publish day</span></td></tr>
+          <tr><td class="mod">Meta description</td><td>Lease, rent or hire Canon and Sharp printers…</td><td>Ready, same reason.</td><td><span class="pill held">Publish day</span></td></tr>
+          <tr><td class="mod">Social tags</td><td>Add og:url, twitter:title, twitter:description</td><td>Written into the header code, same reason.</td><td><span class="pill held">Publish day</span></td></tr>
+          <tr><td class="mod">Schema</td><td>One replacement block, FAQ rebuilt from the visible questions</td><td>Your block, with the FAQ part rebuilt from exactly the 9 questions and answers now on the page. Ready in <span class="mono">step24-header-code.html</span>.</td><td><span class="pill held">Publish day</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Module by module, in the new order</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Pos</th><th>Module</th><th>What was done</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="pos">01</td><td class="mod">Hero, H1 and intro<span class="mono">M1 · rewrite</span></td><td>New H1 and standfirst. "Serving Sydney businesses since 1996…" added under the form. Chips, CTA and form unchanged.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">02</td><td class="mod">Options under the hero<span class="mono">M2 · rewrite</span></td><td>New H2 with the five paragraphs as four cards plus the "On term" line, in a full-width row at the bottom of the hero section.</td><td><span class="pill ask">Question 1</span></td></tr>
+          <tr><td class="pos">03</td><td class="mod">Which is which<span class="mono">NEW-A · insert</span></td><td>New section: heading, intro and the four definitions.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">04</td><td class="mod">Trust bar<span class="mono">M4 · keep</span></td><td>Unchanged. It now sits after the two new sections.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">05</td><td class="mod">Lease or buy<span class="mono">M5 · rewrite</span></td><td>New H2. The three questions sit above the image as an accordion. The Leasing / Buy Outright card is unchanged.</td><td><span class="pill ask">Question 2</span></td></tr>
+          <tr><td class="pos">06</td><td class="mod">Why rent or lease<span class="mono">M6 · edit heading</span></td><td>New H2. The three cards are word for word. They are paragraphs, not H4s, so the H4 note does not apply here.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">07</td><td class="mod">Plans<span class="mono">M10 · rewrite headings</span></td><td>Moved up. New H2 and plan H3s, with the capitals removed. The three rental options are kept. Month-to-Month is now the single line you wrote. "RENTAL PLAN OPTIONS" was sentence-cased to match.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">08</td><td class="mod">Printer hire<span class="mono">NEW-D · insert</span></td><td>New section in a pale teal band.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">09</td><td class="mod">Cost and what is included<span class="mono">NEW-B · insert</span></td><td>New section: the three inclusion boxes, "What sets your monthly figure", the five factors and the closing line. Your copy only.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">10</td><td class="mod">Brands band<span class="mono">M11 · edit heading</span></td><td>The split two-part heading is replaced by one H2. Cards, images, alt text and the /canon and /sharp links are unchanged.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">11</td><td class="mod">Printer finder<span class="mono">M12 · fix</span></td><td>The cause of the blank band was that the section was hidden on desktop and mobile. It is now visible, moved under the brands band, with the new H2 and body. The quiz button is kept.</td><td><span class="pill ask">Question 5</span></td></tr>
+          <tr><td class="pos">12</td><td class="mod">Service agreement<span class="mono">M7 · keep</span></td><td>Unchanged. Its seven items are H4s inside an accordion that has no tag setting, so they stay H4.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">13</td><td class="mod">Who turns up when it stops<span class="mono">NEW-E · insert</span></td><td>New section: two paragraphs on the left, and "What the cheaper quote usually leaves out" and "Contract payouts" in a box on the right.</td><td><span class="pill ask">Question 6</span></td></tr>
+          <tr><td class="pos">14</td><td class="mod">Preventive vs corrective<span class="mono">M8 · keep, moved</span></td><td>Wording unchanged. It now sits below the plans.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">15</td><td class="mod">Case study band<span class="mono">M9 · keep</span></td><td>No wording change. The headings went from white on teal (2.1:1) to #102B2B (7.0:1). The result lines failed too and were changed as well.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">16</td><td class="mod">Where we attend<span class="mono">NEW-F · insert</span></td><td>New section with your draft line: Sydney metropolitan, Frenchs Forest. Regions can be added when Axia answers.</td><td><span class="pill ask">Question 6</span></td></tr>
+          <tr><td class="pos">17</td><td class="mod">Choosing a leasing company<span class="mono">NEW-C · insert</span></td><td>New section: intro, the four questions as cards, and the closing line.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">18</td><td class="mod">Review carousel<span class="mono">REV · keep</span></td><td>Unchanged. The widget iframe now has the title "Axia Office Google reviews". No rating markup added.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">19</td><td class="mod">Customer success stories<span class="mono">M9b · edit label</span></td><td>"Aged Care Saved $66,000". This is the universal block, so /canon and /managed-print-services pick it up when they are next published.</td><td><span class="pill done">Done</span></td></tr>
+          <tr><td class="pos">20</td><td class="mod">FAQ<span class="mono">M13 · amend</span></td><td>Your 9 questions in order: the 4 added first, then the 5 Sydney questions. The new Sydney-areas answer is in, and the other 7 questions are removed.</td><td><span class="pill ask">Question 3</span></td></tr>
+          <tr><td class="pos">21</td><td class="mod">Closing quote block<span class="mono">CTA · edit</span></td><td>New H2 and both paragraphs. The form is unchanged. The button still says SUBMIT.</td><td><span class="pill ask">Question 4</span></td></tr>
+          <tr><td class="pos">22</td><td class="mod">Footer<span class="mono">FTR · keep</span></td><td>Unchanged.</td><td><span class="pill done">Done</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions for you</h2>
+    <ol class="qs">
+      <li><b>Options module placement (M2).</b> It is a full-width row under the hero, so the quote button stays near the top. Did you want it under the H1 instead?</li>
+      <li><b>Lease or buy (M5).</b> The questions sit above the image, and the Leasing / Buy Outright card is unchanged. Did you mean the Q&amp;A to replace the card text? The card still says "Very few businesses today buy printers outright", next to the new "Buy if your volume is low…".</li>
+      <li><b>FAQ.</b> I read the 12-question schema as the interim fix and built the final FAQ as your 9. Can you confirm the other 7 can go? The 4 new answers were not in the brief, so I wrote them from the copy in the sections above. Please check them on the preview.</li>
+      <li><b>"Get my figure".</b> The submit button belongs to the shared quote form, so renaming it also renames it in the hero form, the printer finder popup and on other pages. Rename it everywhere, or keep SUBMIT?</li>
+      <li><b>Printer finder.</b> The button opens the standard quote form popup, not a separate model-matching quiz. Is that fine with "answer four questions in the printer finder"?</li>
+      <li><b>Two facts from Axia.</b> Are the technicians employed by Axia? "Who turns up" and the first "Choosing a company" card both say so. And how far do they travel, so "Where we attend" can name regions?</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="note">
+      <h3>The live FAQ markup issue is still live</h3>
+      <p>Your "ship this now" note covered the live schema: it marks up 15 questions with 4 visible, including Epson and a ten-day install. Nothing has been applied, because header code goes live on save and you asked for save-only. If you want it fixed before the rebuild publishes, say so and I'll apply your interim 12-question block on its own.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>On publish day</h2>
+    <ul class="list">
+      <li>Apply the SEO title and description in page settings.</li>
+      <li>Replace the header custom code with <span class="mono">step24-header-code.html</span>. It is a replacement, not an addition.</li>
+      <li>Publish, then validate the published URL in Google's Rich Results Test.</li>
+      <li>Re-run Lighthouse to confirm the hero heading no longer waits 6.8 seconds.</li>
+      <li>Republish /canon and /managed-print-services so the $66,000 label goes live there.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Also worth knowing</h2>
+    <ul class="list">
+      <li>The Canon/Sharp brands block on this page is now a page-only copy. The universal version was removed from this page only and is unchanged elsewhere, so future edits to it will not reach this page.</li>
+      <li>The live page was backed up before any change: SEO head, schema, HTML and full-page screenshots at desktop and mobile.</li>
+      <li>A few older sections that were outside the brief still have larger mobile headings than the rest (for example "More Reasons To Lease…"). This can be tidied in a separate pass if you want.</li>
+    </ul>
+  </section>
+
+  <footer>Wolf &amp; Eagle Agency for Axia Office · Audit of the saved draft on 20 October 2026 · Live page unchanged</footer>
+</div>
+</body>
+</html>
